@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Blue Variants -->
+    <color name="blue_primary">#6598FD</color>
+    <color name="blue_dark">#00286D</color>
+    <color name="blue_medium">#1F4D9B</color>
+    <color name="blue_light">#3E6BBA</color>
+    <color name="blue_soft">#587CB9</color>
+    <color name="blue_lighter">#7099DF</color>
+    <color name="blue_extra_light">#A6BFF1</color>
+</resources>

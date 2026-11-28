@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- LOGIN -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.learn.imajireborn.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_monitoringFragment"
+            app:destination="@id/monitoringFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- REGISTER -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.learn.imajireborn.ui.auth.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_registerFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/registerFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_registerFragment_to_monitoringFragment"
+            app:destination="@id/monitoringFragment"
+            app:popUpTo="@id/registerFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- HOME -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.learn.imajireborn.fragments.HomeFragment"
+        android:label="Beranda"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_latihanFragment"
+            app:destination="@id/latihanFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_cameraFragment"
+            app:destination="@id/cameraFragment">
+            <argument
+                android:name="templateName"
+                app:argType="string"
+                app:nullable="false" />
+        </action>
+        <action
+            android:id="@+id/action_homeFragment_to_notificationsFragment"
+            app:destination="@id/notificationsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_galleryFragment"
+            app:destination="@id/galleryFragment" />
+    </fragment>
+
+    <!-- LATIHAN -->
+    <fragment
+        android:id="@+id/latihanFragment"
+        android:name="com.learn.imajireborn.ui.LatihanFragment"
+        android:label="Latihan"
+        tools:layout="@layout/fragment_latihan">
+        <action
+            android:id="@+id/action_latihanFragment_to_cameraFragment"
+            app:destination="@id/cameraFragment">
+            <argument
+                android:name="templateName"
+                app:argType="string"
+                app:nullable="false" />
+        </action>
+    </fragment>
+
+    <!-- CAMERA -->
+    <fragment
+        android:id="@+id/cameraFragment"
+        android:name="com.learn.imajireborn.fragments.CameraFragment"
+        android:label="Kamera"
+        tools:layout="@layout/fragment_camera">
+        <argument
+            android:name="templateName"
+            app:argType="string"
+            app:nullable="false" />
+        <action
+            android:id="@+id/action_cameraFragment_to_guideFragment"
+            app:destination="@id/guideFragment">
+            <argument
+                android:name="templateName"
+                app:argType="string"
+                app:nullable="false" />
+        </action>
+        <action
+            android:id="@+id/action_cameraFragment_to_resultFragment"
+            app:destination="@id/resultFragment" />
+    </fragment>
+
+    <!-- RESULT -->
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.learn.imajireborn.fragments.ResultFragment"
+        android:label="Hasil">
+        <argument
+            android:name="imageUrl"
+            app:argType="string"
+            app:nullable="false"/>
+        <argument
+            android:name="mse"
+            app:argType="float"
+            app:nullable="false"/>
+        <argument
+            android:name="templateName"
+            app:argType="string"
+            app:nullable="false"/>
+        <action
+            android:id="@+id/action_resultFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/cameraFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- GUIDE -->
+    <fragment
+        android:id="@+id/guideFragment"
+        android:name="com.learn.imajireborn.fragments.GuideFragment"
+        android:label="Panduan"
+        tools:layout="@layout/fragment_guide">
+        <argument
+            android:name="templateName"
+            app:argType="string"
+            app:nullable="false" />
+        <action
+            android:id="@+id/action_guideFragment_to_cameraFragment"
+            app:destination="@id/cameraFragment"
+            app:popUpTo="@id/guideFragment"
+            app:popUpToInclusive="true">
+            <argument
+                android:name="templateName"
+                app:argType="string"
+                app:nullable="false" />
+        </action>
+    </fragment>
+
+    <!-- PROFILE -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.learn.imajireborn.fragments.ProfileFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_monitoringFragment"
+            app:destination="@id/monitoringFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_notificationsFragment"
+            app:destination="@id/notificationsFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_galleryFragment"
+            app:destination="@id/galleryFragment" />
+    </fragment>
+
+    <!-- GALLERY -->
+    <fragment
+        android:id="@+id/galleryFragment"
+        android:name="com.learn.imajireborn.fragments.GalleryFragment"
+        android:label="Galeri"
+        tools:layout="@layout/fragment_gallery">
+        <action
+            android:id="@+id/action_galleryFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+    </fragment>
+
+    <!-- NOTIFICATIONS -->
+    <fragment
+        android:id="@+id/notificationsFragment"
+        android:name="com.learn.imajireborn.fragments.NotificationsFragment"
+        android:label="Notifikasi"
+        tools:layout="@layout/fragment_notifications" />
+
+    <!-- MONITORING -->
+    <fragment
+        android:id="@+id/monitoringFragment"
+        android:name="com.learn.imajireborn.fragments.MonitoringFragment"
+        android:label="Monitoring"
+        tools:layout="@layout/fragment_monitoring" />
+
+</navigation>

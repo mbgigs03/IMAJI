@@ -1,0 +1,6 @@
+<!-- res/drawable/bg_card_admin.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FFFFFF" />
+    <corners android:radius="16dp" />
+    <elevation android:height="4dp"/>
+</shape>
