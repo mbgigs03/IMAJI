@@ -6,8 +6,8 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" /> <!-- Optional, for reboot support -->
+
 
     <!-- AR Features -->
     <uses-feature
@@ -46,6 +46,7 @@
         </receiver>
         -->
 
+
         <!-- Splash Activity -->
         <activity
             android:name=".SplashScreenActivity"
@@ -53,6 +54,7 @@
             android:theme="@style/Theme.SplashScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -71,5 +73,24 @@
             android:name="androidx.camera.lifecycle.ProcessCameraProvider"
             android:value="androidx.startup" />
 
+        <activity
+            android:name=".ui.components.ImajiButton"
+            android:exported="false"
+            android:label="@string/title_activity_imaji_button"
+            android:theme="@style/Theme.ImajiReborn"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.components.ImajiCard"
+            android:exported="false"
+            android:label="@string/title_activity_imaji_card"
+            android:theme="@style/Theme.ImajiReborn"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CekAja"
+            android:exported="false"
+            android:label="@string/title_activity_cek_aja"
+            android:theme="@style/Theme.ImajiReborn"
+            android:windowSoftInputMode="adjustResize" />
     </application>
+
 </manifest>

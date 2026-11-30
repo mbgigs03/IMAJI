@@ -2,4 +2,7 @@
     <string name="app_name">Imaji</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_imaji_button">ImajiButton</string>
+    <string name="title_activity_imaji_card">ImajiCard</string>
+    <string name="title_activity_cek_aja">CekAja</string>
 </resources>

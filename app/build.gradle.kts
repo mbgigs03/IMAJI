@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.safeargs)
+    alias(libs.plugins.compose.compiler)
 }
 
 android {
@@ -31,7 +32,9 @@ android {
 
     buildFeatures {
         viewBinding = true
+        compose = true
     }
+
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -44,12 +47,31 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.compose.ui.graphics)
     // AndroidX
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.gridlayout)
+
+    implementation(
+        platform("androidx.compose:compose-bom:2026.11.01")
+    )
+
+    // Compose UI
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.foundation:foundation")
+
+    // Material 3
+    implementation("androidx.compose.material3:material3")
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+
+    // Preview tooling
+    debugImplementation("androidx.compose.ui:ui-tooling")
 
     // Material Design
     implementation(libs.material)
@@ -63,6 +85,7 @@ dependencies {
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     implementation(libs.androidx.ui.graphics.android)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     kapt(libs.room.compiler)
 
     // Retrofit & Networking
